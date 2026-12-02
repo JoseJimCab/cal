@@ -3,7 +3,7 @@ export const config = {
   /** Nombre que aparece en la cabecera ("PARA ...") */
   para: 'Raquel',
   /** Frase bajo el nombre */
-  dedicatoria: 'Una puerta cada mañana hasta Navidad. Algunas mejores que otras, no te voy a engañar.',
+  dedicatoria: 'Para que entremos en mood navideño. Cada día, una sorpresa. ¡Feliz diciembre de princesa!',
   /** Firma en cursiva */
   firma: 'Jose',
 

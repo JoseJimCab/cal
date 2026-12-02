@@ -1,12 +1,16 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import type { Detalle } from '../data/detalles'
 import type { Color } from '../data/disposicion'
+import { Regalo } from './Regalo'
 
 type Props = {
   dia: number
   color: Color
   detalle?: Detalle
   canjeado: boolean
+  /** true si aun no se ha abierto nunca: hay que desenvolver el regalo primero */
+  envuelto: boolean
+  onAbrir: () => void
   onCanjear: () => void
   onCerrar: () => void
 }
@@ -16,7 +20,16 @@ function embedSpotify(url: string): string | null {
   return m ? `https://open.spotify.com/embed/${m[1]}/${m[2]}` : null
 }
 
-export function Modal({ dia, color, detalle, canjeado, onCanjear, onCerrar }: Props) {
+export function Modal({ dia, color, detalle, canjeado, envuelto, onAbrir, onCanjear, onCerrar }: Props) {
+  const [abierto, setAbierto] = useState(!envuelto)
+  // Se fija al montar: tras abrirlo, App cambia "envuelto" a false y los destellos no deben desaparecer.
+  const [recienAbierto] = useState(envuelto)
+
+  const abrir = () => {
+    setAbierto(true)
+    onAbrir()
+  }
+
   useEffect(() => {
     const tecla = (e: KeyboardEvent) => e.key === 'Escape' && onCerrar()
     window.addEventListener('keydown', tecla)
@@ -32,22 +45,21 @@ export function Modal({ dia, color, detalle, canjeado, onCanjear, onCerrar }: Pr
   return (
     <div className="modal" role="dialog" aria-modal="true" aria-label={`Detalle del día ${dia}`} onClick={onCerrar}>
       <div className="modal__tarjeta" onClick={(e) => e.stopPropagation()}>
-        <div className={`modal__hojas modal__hojas--${color}`} aria-hidden="true">
-          <span className="hoja hoja--izq">
-            <b>{dia}</b>
-          </span>
-          <span className="hoja hoja--der" />
-        </div>
-        <div className="destellos" aria-hidden="true">
-          {Array.from({ length: 14 }, (_, i) => (
-            <i key={i} style={{ '--a': `${(i * 360) / 14}deg`, '--r': `${90 + (i % 3) * 30}px` } as React.CSSProperties} />
-          ))}
-        </div>
+        {abierto && recienAbierto && (
+          <div className="destellos" aria-hidden="true">
+            {Array.from({ length: 14 }, (_, i) => (
+              <i key={i} style={{ '--a': `${(i * 360) / 14}deg`, '--r': `${90 + (i % 3) * 30}px` } as React.CSSProperties} />
+            ))}
+          </div>
+        )}
 
         <button className="modal__cerrar" onClick={onCerrar} aria-label="Cerrar">
           <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></svg>
         </button>
 
+        {!abierto ? (
+          <Regalo dia={dia} color={color} onAbrir={abrir} />
+        ) : (
         <div className="modal__contenido">
           <p className="modal__dia">{dia} de diciembre</p>
           {detalle ? (
@@ -96,6 +108,7 @@ export function Modal({ dia, color, detalle, canjeado, onCanjear, onCerrar }: Pr
             </>
           )}
         </div>
+        )}
       </div>
     </div>
   )

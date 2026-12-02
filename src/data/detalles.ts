@@ -27,22 +27,22 @@ export const detalles: Detalle[] = [
   {
     dia: 1,
     titulo: 'Arrancamos',
-    texto: 'Primera puerta, primera canción. Dale al play antes del café.',
+    texto: 'Para que tengas un día un poco más animado. Haz algo que te recuerde a Navidad y pon esta canción.',
     // Pega aqui el enlace de la cancion (Spotify > Compartir > Copiar enlace):
-    spotify: 'https://open.spotify.com/track/PEGAR_AQUI',
-    pista: 'Mañana a las 8:45, la siguiente. Sin trampas.',
+    spotify: 'https://open.spotify.com/intl-es/track/1FlxqJmoZWS2q1uRlyZVur?si=4f96d85de4c94a46',
+    pista: 'Abre también el día 2, que hay un vale para ti.',
   },
   {
     dia: 2,
     titulo: 'Un vale',
-    vale: 'Desayuno en la cama',
+    vale: 'Vale por ir un día a ver las luces de Navidad (puede ser hoy si quieres)',
     texto: 'Válido cualquier día de diciembre. Me enseñas la pantalla y listo.',
   },
   {
     dia: 3,
     titulo: 'Otro vale',
-    vale: 'Ver Solo en casa',
-    texto: 'Válido cualquier día de diciembre. Me enseñas la pantalla y listo.',
+    vale: 'Ver Solo en casa sin que yo me quede dormido',
+    texto: 'Válido cualquier día de diciembre. Me enseñas la pantalla, preparas unos churros con chocolate y listo.',
   },
   {
     dia: 4,

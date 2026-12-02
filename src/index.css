@@ -280,14 +280,13 @@ button { font: inherit; }
   border-radius: 22px;
   background: var(--crema);
   color: var(--vino);
-  perspective: 1200px;
   box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
   animation: crecer 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
 }
 .modal__contenido {
   padding: 34px 24px 26px;
   text-align: center;
-  animation: fundido 0.5s 0.55s both;
+  animation: fundido 0.4s both;
 }
 .modal__dia {
   margin: 0;
@@ -350,37 +349,106 @@ button { font: inherit; }
 }
 .modal__cerrar svg { width: 16px; stroke: var(--vino); stroke-width: 2.4; stroke-linecap: round; }
 
-/* Hojas de la puerta que se abren */
-.modal__hojas {
+/* Regalo que hay que tocar 10 veces */
+.regalo {
+  --caja: var(--rojo);
+  --caja-2: var(--rojo-2);
+  --cinta: var(--oro-claro);
+  --num: #fff;
+  padding: 40px 24px 28px;
+  text-align: center;
+}
+.regalo--rosa { --caja: #f8d7dd; --caja-2: #efbcc6; --cinta: var(--rojo); --num: var(--tinta); }
+.regalo--crema { --caja: #f3e2d2; --caja-2: #e6cdb6; --cinta: var(--rojo); --num: var(--tinta); }
+.regalo--vino { --caja: var(--vino-3); --caja-2: var(--vino); --cinta: var(--oro); }
+.regalo--oro { --caja: #e8c46c; --caja-2: #b9862e; --cinta: var(--rojo); }
+
+.regalo__caja {
+  position: relative;
+  display: block;
+  width: 170px;
+  height: 180px;
+  margin: 22px auto 18px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  animation: flotar 2.4s ease-in-out infinite;
+}
+.regalo__cuerpo,
+.regalo__tapa {
   position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: flex;
-  pointer-events: none;
-  transform-style: preserve-3d;
+  left: 50%;
+  transform: translateX(-50%);
+  background:
+    linear-gradient(90deg, transparent calc(50% - 11px), var(--cinta) calc(50% - 11px), var(--cinta) calc(50% + 11px), transparent calc(50% + 11px)),
+    linear-gradient(160deg, var(--caja), var(--caja-2));
 }
-.hoja {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  backface-visibility: hidden;
-  animation: 0.7s 0.25s both cubic-bezier(0.6, 0, 0.3, 1);
+.regalo__cuerpo {
+  bottom: 0;
+  width: 140px;
+  height: 120px;
+  border-radius: 6px 6px 12px 12px;
+  box-shadow: 0 18px 30px -14px rgba(74, 11, 28, 0.6);
 }
-.hoja--izq { transform-origin: left center; animation-name: abrir-izq; }
-.hoja--der { transform-origin: right center; animation-name: abrir-der; }
-.hoja b {
-  margin-right: -0.3em;
-  font-size: 96px;
+.regalo__tapa {
+  z-index: 1;
+  bottom: 112px;
+  width: 160px;
+  height: 34px;
+  border-radius: 8px;
+  box-shadow: 0 6px 10px -6px rgba(0, 0, 0, 0.35);
+  transition: transform 0.6s cubic-bezier(0.3, 0, 0.3, 1), opacity 0.6s;
+}
+.regalo__lazo {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  width: 96px;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.2));
+}
+.regalo--rosa .regalo__lazo path,
+.regalo--crema .regalo__lazo path,
+.regalo--oro .regalo__lazo path { fill: var(--rojo); }
+.regalo__numero {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-40%);
+  font-family: var(--serif);
+  font-size: 54px;
   font-weight: 800;
-  letter-spacing: -0.04em;
+  color: var(--num);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
 }
-.modal__hojas--rojo .hoja { background: linear-gradient(160deg, #e0334a, var(--rojo-2)); color: #fff; }
-.modal__hojas--rosa .hoja { background: var(--rosa); color: var(--tinta); }
-.modal__hojas--crema .hoja { background: #f3e2d2; color: var(--tinta); }
-.modal__hojas--vino .hoja { background: var(--vino-3); color: #fbe2e6; }
-.modal__hojas--oro .hoja { background: linear-gradient(135deg, #f7e3a6, #d9a944 50%, #b9862e); color: #fff; }
-.hoja--izq { box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.15); }
+.regalo__frase {
+  min-height: 1.4em;
+  margin: 0 0 12px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--tinta);
+}
+.regalo__progreso { display: flex; justify-content: center; gap: 6px; }
+.regalo__progreso i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(138, 21, 48, 0.15);
+  transition: background 0.2s, transform 0.2s;
+}
+.regalo__progreso i.lleno { background: var(--rojo); transform: scale(1.15); }
+
+/* Al abrirse: la tapa sale volando y la caja se desvanece */
+.regalo--abriendo .regalo__caja { animation: none; }
+.regalo--abriendo .regalo__tapa { transform: translate(-30%, -140px) rotate(28deg); opacity: 0; }
+.regalo--abriendo .regalo__cuerpo { transition: transform 0.5s 0.15s, opacity 0.5s 0.15s; transform: translateX(-50%) scale(0.85); opacity: 0; }
 
 /* Destellos */
 .destellos { position: absolute; top: 50%; left: 50%; z-index: 4; pointer-events: none; }
@@ -391,7 +459,7 @@ button { font: inherit; }
   border-radius: 2px;
   background: var(--oro);
   opacity: 0;
-  animation: destello 0.9s 0.55s ease-out both;
+  animation: destello 0.9s ease-out both;
 }
 .destellos i:nth-child(3n) { background: var(--rojo); }
 .destellos i:nth-child(3n + 1) { background: #fff; box-shadow: 0 0 6px var(--oro); }
@@ -501,8 +569,7 @@ button { font: inherit; }
 @keyframes fundido { from { opacity: 0; } }
 @keyframes crecer { from { opacity: 0; transform: scale(0.85); } }
 @keyframes subir { from { opacity: 0; transform: translate(-50%, 12px); } }
-@keyframes abrir-izq { to { transform: rotateY(-105deg); opacity: 0; } }
-@keyframes abrir-der { to { transform: rotateY(105deg); opacity: 0; } }
+@keyframes flotar { 50% { transform: translateY(-6px); } }
 @keyframes destello {
   0% { opacity: 1; transform: rotate(var(--a)) translateX(0) scale(0.4); }
   100% { opacity: 0; transform: rotate(var(--a)) translateX(var(--r)) scale(1); }

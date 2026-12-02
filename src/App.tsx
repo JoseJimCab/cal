@@ -53,11 +53,14 @@ export default function App() {
       return
     }
     setSeleccionado(dia)
-    if (!abiertos.includes(dia)) {
-      const nuevos = [...abiertos, dia]
-      setAbiertos(nuevos)
-      almacen.guardarAbiertos(nuevos)
-    }
+  }
+
+  // Se marca como abierta cuando se desenvuelve el regalo, no al pulsar la casilla.
+  const abrir = () => {
+    if (seleccionado == null || abiertos.includes(seleccionado)) return
+    const nuevos = [...abiertos, seleccionado]
+    setAbiertos(nuevos)
+    almacen.guardarAbiertos(nuevos)
   }
 
   const cerrar = useCallback(() => setSeleccionado(null), [])
@@ -120,6 +123,8 @@ export default function App() {
           color={casillaSel.color}
           detalle={porDia.get(seleccionado)}
           canjeado={canjeados.includes(seleccionado)}
+          envuelto={!abiertos.includes(seleccionado)}
+          onAbrir={abrir}
           onCanjear={canjear}
           onCerrar={cerrar}
         />
