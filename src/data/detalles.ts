@@ -52,4 +52,28 @@ export const detalles: Detalle[] = [
     imagenes: ['/detalles/safari-1.jpg', '/detalles/safari-2.jpg', '/detalles/safari-3.jpg'],
     texto: 'Fotos de safari, habrá que llenar el álbum con un viajecito nuevo en febrero.',
   },
+  {
+    dia: 5,
+    titulo: 'Para completar el plan',
+    vale: 'Una merienda de churros con chocolate',
+    texto: 'Para rematar el plan del día 2: vemos las luces y luego churros. Válido cualquier día de diciembre.',
+  },
+  {
+    dia: 6,
+    titulo: 'Para el coche',
+    texto: 'Una playlist para cuando nos vayamos los dos en el coche.',
+    spotify: 'https://open.spotify.com/playlist/0pLW8I9DkD50EzJPL3HPTB',
+  },
+  {
+    dia: 7,
+    titulo: 'Otro vale',
+    vale: 'Una tarde de hacer cookies juntos',
+    texto: 'Válido cualquier día de diciembre. Tú pones la música, yo me encargo de no comerme la masa.',
+  },
+  {
+    dia: 8,
+    titulo: 'Feliz 8, cariño',
+    texto:
+      'Ya mañana nos vemos, tengo muchas ganas de estar contigo.\n\nGracias por todo este tiempo que parece ayer y ya son 28 meses, los 28 meses más bonitos de mi vida.',
+  },
 ]
