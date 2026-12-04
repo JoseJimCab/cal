@@ -51,6 +51,5 @@ export const detalles: Detalle[] = [
     titulo: 'Nuestro safari',
     imagenes: ['/detalles/safari-1.jpg', '/detalles/safari-2.jpg', '/detalles/safari-3.jpg'],
     texto: 'Fotos de safari, habrá que llenar el álbum con un viajecito nuevo en febrero.',
-    pista: 'Hoy hay algo más: mira en el bolsillo de tu abrigo.',
   },
 ]
