@@ -31,7 +31,7 @@ Solo hay que editar `src/data/detalles.ts` y añadir un bloque al array:
 },
 ```
 
-Campos disponibles: `texto`, `imagen` (archivo en `public/detalles/`), `spotify`
+Campos disponibles: `texto`, `imagen` (archivo en `public/detalles/`), `imagenes` (lista de fotos en carrusel), `spotify`
 (enlace de cancion o playlist), `enlace` (`{ url, texto }`), `vale` y `pista`.
 Si un dia se desbloquea y no tiene detalle, se muestra "Casi listo".
 

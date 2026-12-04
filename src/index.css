@@ -578,3 +578,80 @@ button { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* ---------- Carrusel ---------- */
+.carrusel {
+  position: relative;
+  margin: 0 0 16px;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px -12px rgba(74, 11, 28, 0.5);
+}
+.carrusel__pista {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.carrusel__pista::-webkit-scrollbar { display: none; }
+.carrusel__foto {
+  position: relative;
+  flex: 0 0 100%;
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  scroll-snap-align: center;
+  overflow: hidden;
+  background: var(--vino);
+}
+.carrusel__foto::before {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  background: var(--fondo) center / cover;
+  filter: blur(18px) brightness(0.75);
+}
+.carrusel__foto img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+.carrusel__flecha {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-top: -17px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(251, 241, 230, 0.85);
+  cursor: pointer;
+}
+.carrusel__flecha svg { width: 16px; fill: none; stroke: var(--vino); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.carrusel__flecha--izq { left: 8px; }
+.carrusel__flecha--der { right: 8px; }
+.carrusel__puntos {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.carrusel__puntos button {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition: width 0.2s, background 0.2s;
+}
+.carrusel__puntos button.activo { width: 20px; background: #fff; }

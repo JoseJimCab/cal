@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { Detalle } from '../data/detalles'
 import type { Color } from '../data/disposicion'
 import { Regalo } from './Regalo'
+import { Carrusel } from './Carrusel'
 
 type Props = {
   dia: number
@@ -66,6 +67,7 @@ export function Modal({ dia, color, detalle, canjeado, envuelto, onAbrir, onCanj
             <>
               <h2 className="modal__titulo">{detalle.titulo}</h2>
               {detalle.imagen && <img className="modal__imagen" src={detalle.imagen} alt="" />}
+              {detalle.imagenes && detalle.imagenes.length > 0 && <Carrusel imagenes={detalle.imagenes} />}
               {detalle.vale && (
                 <div className={`vale ${canjeado ? 'vale--canjeado' : ''}`}>
                   <span className="vale__tipo">Vale por</span>

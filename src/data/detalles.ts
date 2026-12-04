@@ -6,6 +6,7 @@
 //
 //  - texto:   parrafos separados por una linea en blanco
 //  - imagen:  ruta a un archivo dentro de public/detalles/
+//  - imagenes: varias fotos que se pasan deslizando (carrusel)
 //  - spotify: enlace de una cancion/playlist de Spotify
 //  - enlace:  boton a cualquier web { url, texto }
 //  - vale:    convierte el detalle en un vale canjeable
@@ -17,6 +18,7 @@ export type Detalle = {
   titulo: string
   texto?: string
   imagen?: string
+  imagenes?: string[]
   spotify?: string
   enlace?: { url: string; texto: string }
   vale?: string
@@ -46,9 +48,9 @@ export const detalles: Detalle[] = [
   },
   {
     dia: 4,
-    titulo: 'Un recuerdo',
-    imagen: '/detalles/dia-4.svg',
-    texto: 'Una de mis fotos favoritas. Tú sales genial; yo, como siempre.',
+    titulo: 'Nuestro safari',
+    imagenes: ['/detalles/safari-1.jpg', '/detalles/safari-2.jpg', '/detalles/safari-3.jpg'],
+    texto: 'Fotos de safari, habrá que llenar el álbum con un viajecito nuevo en febrero.',
     pista: 'Hoy hay algo más: mira en el bolsillo de tu abrigo.',
   },
 ]
