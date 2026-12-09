@@ -82,4 +82,10 @@ export const detalles: Detalle[] = [
     vale: 'Un plan chulo hoy',
     texto: 'Ya está reservado en un sitio que nos gusta. Estate lista para las 21:00.',
   },
+  {
+    dia: 10,
+    titulo: 'Otro vale',
+    vale: 'Un masaje de espalda',
+    texto: 'Válido cualquier día de diciembre. Me enseñas la pantalla y listo.',
+  },
 ]
