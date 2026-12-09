@@ -76,4 +76,10 @@ export const detalles: Detalle[] = [
     texto:
       'Ya mañana nos vemos, tengo muchas ganas de estar contigo.\n\nGracias por todo este tiempo que parece ayer y ya son 28 meses, los 28 meses más bonitos de mi vida.',
   },
+  {
+    dia: 9,
+    titulo: 'Por fin hoy',
+    vale: 'Un plan chulo hoy',
+    texto: 'Ya está reservado en un sitio que nos gusta. Estate lista para las 21:00.',
+  },
 ]
